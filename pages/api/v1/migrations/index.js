@@ -1,6 +1,8 @@
 import migrationRunner from "node-pg-migrate";
 import { join } from "node:path";
 
+console.log("Código rodando em: " + process.env.NODE_ENV);
+
 export default async function migrations(request, response) {
   if (request.method === "GET") {
     const migrations = await migrationRunner({
